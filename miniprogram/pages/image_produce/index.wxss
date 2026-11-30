@@ -1,0 +1,33 @@
+.status-card { text-align: center; padding: 42rpx 28rpx; }
+.status-orb { display: flex; align-items: center; justify-content: center; width: 100rpx; height: 100rpx; margin: 0 auto 20rpx; border-radius: 50%; background: linear-gradient(135deg, #6543ed, #3980fa); color: #fff; font-size: 42rpx; font-weight: 700; }
+.succeeded .status-orb { background: linear-gradient(135deg, #24b783, #40c69b); }
+.failed-orb { background: #f06464; }
+.status-title { margin-bottom: 10rpx; font-size: 32rpx; font-weight: 700; }
+.error-text { margin-top: 16rpx; color: #bd4141; font-size: 24rpx; }
+
+.image-grid { display: flex; flex-wrap: wrap; gap: 20rpx; margin-top: 12rpx; justify-content: center; align-items: flex-start; }
+.image-cell { width: calc((100% - 20rpx) / 2); display: flex; flex-direction: column; align-items: center; }
+.image-preview { width: 100%; height: 460rpx; border-radius: 16rpx; background: #f4f5f9; }
+.grid-multi .image-preview { height: 300rpx; }
+.grid-single .image-cell { width: 100%; }
+
+.image-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14rpx 0 0;
+  min-height: 72rpx;
+  width: 100%;
+  border: 0;
+  border-radius: 40rpx;
+  background: linear-gradient(110deg, #6036f2, #3475f7);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(81, 83, 240, 0.2);
+}
+.image-save[disabled] { opacity: 0.55; }
+.grid-single .image-save { width: 64%; }
+
+.gallery-button { margin-top: 20rpx; }
+.retry-button { margin-top: 16rpx; }

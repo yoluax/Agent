@@ -1,0 +1,7 @@
+{
+  "envId": "yoyo-d4gkv4k8n6197b378",
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "cloudrun": {
+    "name": "aigcagent"
+  }
+}

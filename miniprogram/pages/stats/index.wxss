@@ -1,0 +1,14 @@
+.stats-page { box-sizing: border-box; padding: 24rpx 28rpx 60rpx; }
+.stat-hero { padding: 30rpx 28rpx; border-radius: 26rpx; background: linear-gradient(120deg, #6036f2, #3475f7); color: #fff; }
+.stat-hero-title { font-size: 36rpx; font-weight: 800; }
+.stat-hero-sub { margin-top: 8rpx; font-size: 23rpx; opacity: 0.85; }
+.stat-hero-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 64rpx; margin: 20rpx 0 0; padding: 0 26rpx; border: 0; border-radius: 34rpx; background: rgba(255, 255, 255, 0.92); color: #5b3ce0; font-size: 24rpx; font-weight: 700; }
+.stat-grid { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20rpx; }
+.stat-card { width: calc(50% - 8rpx); box-sizing: border-box; margin-bottom: 16rpx; padding: 28rpx 24rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 30rpx rgba(33, 39, 70, 0.045); }
+.stat-num { color: #20243a; font-size: 50rpx; font-weight: 850; line-height: 1.1; }
+.stat-unit { margin-left: 2rpx; font-size: 26rpx; font-weight: 700; }
+.stat-label { margin-top: 10rpx; color: #85899a; font-size: 23rpx; }
+.stat-tip { display: flex; align-items: center; justify-content: space-between; margin-top: 8rpx; padding: 26rpx 28rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 30rpx rgba(33, 39, 70, 0.045); }
+.stat-tip-title { color: #23273a; font-size: 27rpx; font-weight: 700; }
+.stat-tip-sub { margin-top: 6rpx; color: #9094a4; font-size: 22rpx; }
+.stat-tip-arrow { color: #a4a8b7; font-size: 40rpx; }

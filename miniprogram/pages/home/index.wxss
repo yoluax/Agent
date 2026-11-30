@@ -1,0 +1,69 @@
+.home-wrap { min-height: 100vh; background: #faf9ff; }
+
+/* 顶部自定义栏 */
+.home-topbar { position: sticky; top: 0; z-index: 50; background: rgba(250, 249, 255, 0.94); backdrop-filter: blur(12rpx); }
+.home-topbar-inner { display: flex; align-items: center; gap: 20rpx; height: 92rpx; padding-left: 30rpx; padding-right: 210rpx; }
+.brand { display: flex; align-items: center; }
+.brand-logo { display: flex; width: 52rpx; height: 52rpx; align-items: center; justify-content: center; border-radius: 16rpx; background: linear-gradient(135deg, #ff9a3d, #ff5b6e); color: #fff; font-size: 30rpx; box-shadow: 0 8rpx 18rpx rgba(255, 110, 90, 0.3); }
+.brand-name { margin-left: 14rpx; color: #1d2030; font-size: 36rpx; font-weight: 850; letter-spacing: 1rpx; }
+.coin-pill { display: flex; align-items: center; height: 58rpx; padding: 0 22rpx; border-radius: 30rpx; background: #fff; box-shadow: 0 6rpx 18rpx rgba(33, 39, 70, 0.08); }
+.coin-dot { font-size: 28rpx; }
+.coin-num { margin-left: 8rpx; color: #2a2f42; font-size: 28rpx; font-weight: 800; }
+
+.home-body { padding: 8rpx 28rpx 60rpx; }
+
+/* 运营 Banner */
+.promo-card { position: relative; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; margin-top: 8rpx; padding: 30rpx 28rpx; border-radius: 28rpx; background: linear-gradient(120deg, #ffe9c7 0%, #ffd9cf 52%, #ffd0ea 100%); overflow: hidden; }
+.promo-copy { position: relative; z-index: 2; }
+.promo-title { color: #a23c1f; font-size: 40rpx; font-weight: 900; letter-spacing: 1rpx; }
+.promo-sub { margin-top: 6rpx; color: #b35335; font-size: 27rpx; font-weight: 700; }
+.promo-tags { display: flex; flex-wrap: wrap; margin-top: 14rpx; gap: 10rpx; }
+.promo-tag { padding: 6rpx 14rpx; border-radius: 22rpx; background: rgba(255, 255, 255, 0.7); color: #b35335; font-size: 20rpx; font-weight: 600; }
+.promo-btn { display: inline-flex; align-items: center; margin-top: 18rpx; padding: 12rpx 26rpx; border-radius: 34rpx; background: linear-gradient(105deg, #ff8a3d, #ff5b6e); color: #fff; font-size: 23rpx; font-weight: 700; box-shadow: 0 10rpx 22rpx rgba(255, 100, 80, 0.3); }
+.promo-art { position: relative; flex: none; width: 168rpx; height: 168rpx; }
+.promo-glow { position: absolute; top: 6rpx; right: 0; width: 168rpx; height: 168rpx; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0)); }
+.promo-emoji { position: absolute; top: 32rpx; right: 24rpx; font-size: 96rpx; filter: drop-shadow(0 8rpx 16rpx rgba(200, 90, 60, 0.28)); }
+
+/* 分段 Tab */
+.seg { display: flex; margin-top: 26rpx; padding: 4rpx 0; background: transparent; }
+.seg-item { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; height: 80rpx; color: #9297ab; font-size: 30rpx; font-weight: 700; }
+.seg-item.active { color: #5d3fe4; font-weight: 800; }
+.seg-item.active::after { content: ''; position: absolute; bottom: 6rpx; left: 50%; width: 56rpx; height: 6rpx; border-radius: 3rpx; background: linear-gradient(90deg, #6a4cf0, #3475f7); transform: translateX(-50%); }
+
+/* 分类（未选中纯文字 + 选中淡紫胶囊，大间距，不够就右滑） */
+.cat-row { display: flex; align-items: center; margin-top: 18rpx; }
+.cat-scroll { flex: 1; min-width: 0; height: 64rpx; white-space: nowrap; }
+.cat-pill { display: inline-flex; align-items: center; height: 64rpx; padding: 0 28rpx; background: transparent; color: #6b6f7d; font-size: 28rpx; font-weight: 500; }
+.cat-pill.active { background: #f0eaff; color: #7a4ff0; font-weight: 700; border-radius: 16rpx; }
+.cat-toggle { flex: none; display: flex; width: 56rpx; height: 64rpx; align-items: center; justify-content: center; color: #7a4ff0; font-size: 34rpx; font-weight: 700; }
+
+/* 卡片网格 */
+.card-grid { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20rpx; }
+
+/* 模板卡（大图铺满 + 底部压暗 + 标题 + 做同款） */
+.tpl-card { width: calc(50% - 8rpx); margin-bottom: 20rpx; border-radius: 28rpx; overflow: hidden; background: #e9ebf4; box-shadow: 0 14rpx 34rpx rgba(33, 39, 70, 0.12); }
+.tpl-media { position: relative; width: 100%; padding-bottom: 168%; overflow: hidden; }
+.tpl-cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.tpl-emoji { position: absolute; top: 40%; left: 50%; font-size: 120rpx; transform: translate(-50%, -50%); filter: drop-shadow(0 10rpx 18rpx rgba(60, 60, 110, 0.2)); }
+.tpl-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 44%; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6)); }
+.tpl-badge { position: absolute; top: 16rpx; right: 16rpx; display: flex; width: 50rpx; height: 50rpx; align-items: center; justify-content: center; border-radius: 14rpx; background: rgba(20, 24, 40, 0.42); color: #fff; font-size: 25rpx; }
+.tpl-overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 20rpx; }
+.tpl-label { margin: 0 6rpx 18rpx; color: #fff; font-size: 30rpx; font-weight: 800; letter-spacing: 1rpx; text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.45); }
+.tpl-btn { display: flex; align-items: center; justify-content: center; height: 72rpx; border-radius: 18rpx; background: rgba(26, 30, 48, 0.6); color: #fff; font-size: 26rpx; font-weight: 650; backdrop-filter: blur(6rpx); }
+.tpl-btn-icon { margin-right: 10rpx; font-size: 27rpx; }
+
+/* 应用卡 */
+.app-card { display: flex; flex-direction: column; width: calc(50% - 8rpx); box-sizing: border-box; min-height: 210rpx; margin-bottom: 16rpx; padding: 22rpx; border-radius: 22rpx; }
+.app-emoji { font-size: 58rpx; }
+.app-text { margin-top: auto; }
+.app-title { margin-top: 14rpx; color: #1f2333; font-size: 27rpx; font-weight: 800; }
+.app-desc { margin-top: 4rpx; color: #5b6072; font-size: 20rpx; line-height: 1.35; }
+
+.empty-panel { padding: 60rpx 0; color: #9a9eab; font-size: 24rpx; text-align: center; }
+
+/* 五套渐变背景（模板媒体 & 应用卡共用） */
+.grad-1 { background: linear-gradient(150deg, #dfe7ff, #cdd8ff); }
+.grad-2 { background: linear-gradient(150deg, #ffe3ea, #ffd0dc); }
+.grad-3 { background: linear-gradient(150deg, #ddf4ff, #cbe8ff); }
+.grad-4 { background: linear-gradient(150deg, #e2f7ec, #cbf0dd); }
+.grad-5 { background: linear-gradient(150deg, #f0e6ff, #e0ccff); }

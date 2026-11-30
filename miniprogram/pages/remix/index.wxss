@@ -1,0 +1,17 @@
+.remix-page { padding-top: 20rpx; padding-bottom: 40rpx; }
+.remix-intro { padding: 26rpx; background: linear-gradient(135deg,#f0eaff,#fff0f0); }
+.eyebrow { color: #805bce; font-size: 21rpx; font-weight: 700; }
+.page-title { margin: 10rpx 0; color: #2b3042; font-size: 32rpx; font-weight: 800; }
+.link-card, .source-card, .remix-goal-card, .reference-note { margin-top: 18rpx; padding: 24rpx; }
+.share-input { width: 100%; min-height: 150rpx; box-sizing: border-box; margin-top: 14rpx; padding: 18rpx; border: 2rpx solid #eceef5; border-radius: 16rpx; background: #fafaff; color: #34394b; font-size: 23rpx; line-height: 1.5; }
+.link-actions { display: flex; gap: 12rpx; margin-top: 16rpx; }
+.link-actions button { flex: 1; min-width: 0; font-size: 22rpx; }
+.parse-button { border-radius: 38rpx; background: linear-gradient(105deg,#7048ed,#4777f3); color: #fff; }
+.source-card { display: flex; align-items: center; gap: 16rpx; }
+.source-cover { width: 135rpx; height: 135rpx; flex: none; border-radius: 15rpx; background: #f0f1f5; }
+.source-title { flex: 1; color: #303548; font-size: 25rpx; font-weight: 700; }
+.source-card .muted { font-size: 20rpx; }
+.field-label { display: block; margin-bottom: 10rpx; color: #454a5c; font-size: 23rpx; font-weight: 650; }
+.goal-input { width: 100%; min-height: 100rpx; box-sizing: border-box; padding: 16rpx; border-radius: 14rpx; background: #f8f8fc; color: #454a5c; font-size: 23rpx; line-height: 1.5; }
+.reference-note { background: #f8f7fc; }
+.generate-button { margin-top: 22rpx; }

@@ -1,0 +1,28 @@
+<view class="gallery-page">
+  <view class="gallery-head">
+    <view>
+      <view class="gallery-title">我的资产</view>
+      <view class="gallery-sub">共 {{assets.length}} 个 · 生成完成后自动存入</view>
+    </view>
+  </view>
+
+  <view class="gallery-grid" wx:if="{{assets.length}}">
+    <view wx:for="{{assets}}" wx:key="id" class="gallery-card">
+      <view class="gallery-media" data-index="{{index}}" bindtap="previewAsset">
+        <video wx:if="{{item.type === 'video'}}" class="gallery-img" src="{{item.url}}" object-fit="cover" />
+        <image wx:else class="gallery-img" src="{{item.url}}" mode="aspectFill" />
+        <view class="gallery-type">{{item.type === 'video' ? '视频' : '图片'}}</view>
+      </view>
+      <view class="gallery-meta">
+        <text class="gallery-meta-title">{{item.type === 'video' ? '视频作品' : '生成图片'}}</text>
+        <view class="gallery-download" data-index="{{index}}" catchtap="saveAsset">下载</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="gallery-empty" wx:else>
+    <view class="gallery-empty-emoji">🎨</view>
+    <view class="gallery-empty-title">{{loading ? '加载中...' : '暂无资产'}}</view>
+    <view class="gallery-empty-sub">生成的视频和图片会自动出现在这里</view>
+  </view>
+</view>

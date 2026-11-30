@@ -1,0 +1,13 @@
+.history-intro { margin: -8rpx 0 22rpx; }
+.job-card { padding: 24rpx; }
+.job-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14rpx; }
+.job-title { flex: 1; font-size: 28rpx; font-weight: 700; }
+.job-status { flex: none; padding: 8rpx 14rpx; border-radius: 24rpx; background: #f1edff; color: #6246db; font-size: 21rpx; }
+.job-status.succeeded { background: #e8f7f0; color: #219267; }
+.job-status.failed { background: #fff0f0; color: #c44c4c; }
+.job-reason { margin-top: 14rpx; color: #666b7d; font-size: 24rpx; line-height: 1.5; }
+.job-foot { display: flex; justify-content: space-between; margin-top: 20rpx; color: #989cac; font-size: 22rpx; }
+.empty { padding: 50rpx 30rpx; text-align: center; }
+.empty-title { margin-bottom: 10rpx; font-size: 29rpx; font-weight: 700; }
+.empty-button { margin-top: 28rpx; }
+.loading { padding: 40rpx; text-align: center; }

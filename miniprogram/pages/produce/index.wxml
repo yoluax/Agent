@@ -1,0 +1,42 @@
+<view class="page produce-page">
+  <view class="card status-card {{status}}">
+    <view class="status-orb" wx:if="{{status !== 'failed'}}">{{status === 'succeeded' ? '✓' : '✦'}}</view>
+    <view class="status-orb failed-orb" wx:else>!</view>
+    <view class="status-title">{{statusLabel}}</view>
+    <view class="muted" wx:if="{{status !== 'succeeded' && status !== 'failed'}}">通常需要等待一段时间，这个页面会自动更新。</view>
+    <view class="error-text" wx:if="{{error}}">{{error}}</view>
+  </view>
+
+  <view class="card" wx:if="{{plan}}">
+    <view class="section-title">{{plan.title}}</view>
+    <view class="plan-row"><text class="plan-label">开场钩子</text><text class="plan-text">{{plan.openingHook}}</text></view>
+    <view class="plan-row"><text class="plan-label">想来理由</text><text class="plan-text">{{plan.reasonToVisit}}</text></view>
+  </view>
+
+  <view class="card video-card" wx:if="{{status === 'succeeded' && videoUrl}}">
+    <video class="video-player" src="{{videoUrl}}" controls show-fullscreen-btn show-play-btn object-fit="contain" />
+    <button class="primary-button save-button" loading="{{savingVideo}}" disabled="{{savingVideo}}" bindtap="saveVideo">{{savingVideo ? '正在保存…' : '保存到手机相册'}}</button>
+    <view class="save-actions">
+      <button class="secondary-button save-ghost" bindtap="previewVideo">全屏预览</button>
+      <button class="secondary-button save-ghost" bindtap="copyVideoUrl">复制成片链接</button>
+    </view>
+    <view class="muted save-tip">保存到相册后，可在手机相册中分享到抖音、视频号或朋友圈。</view>
+  </view>
+
+  <view class="card caption-card" wx:if="{{plan && plan.caption}}">
+    <view class="caption-head"><view class="section-title">发布文案</view><text class="copy-action" bindtap="copyCaption">复制</text></view>
+    <view class="caption-text">{{plan.caption}}</view>
+  </view>
+
+  <view class="card feedback-card" wx:if="{{status === 'succeeded'}}">
+    <view class="section-title">这条内容方向合适吗？</view>
+    <view class="feedback-actions" wx:if="{{!feedbackSent}}">
+      <button class="secondary-button" data-type="liked" bindtap="sendFeedback">喜欢</button>
+      <button class="secondary-button" data-type="disliked" bindtap="sendFeedback">不太合适</button>
+      <button class="secondary-button" data-type="published" bindtap="sendFeedback">已发布</button>
+    </view>
+    <view class="muted" wx:else>反馈已记录，后续创作会参考。</view>
+  </view>
+
+  <button class="secondary-button retry-button" wx:if="{{status === 'failed'}}" bindtap="createAnother">调整后重新生成</button>
+</view>

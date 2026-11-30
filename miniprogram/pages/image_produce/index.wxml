@@ -1,0 +1,22 @@
+<view class="page produce-page">
+  <view class="card status-card {{state}}">
+    <view class="status-orb" wx:if="{{state !== 'failed'}}">{{state === 'succeeded' ? '✓' : '✦'}}</view>
+    <view class="status-orb failed-orb" wx:else>!</view>
+    <view class="status-title">{{statusLabel}}</view>
+    <view class="muted" wx:if="{{state !== 'succeeded' && state !== 'failed'}}">通常需要等待一段时间，这个页面会自动更新。</view>
+    <view class="error-text" wx:if="{{error}}">{{error}}</view>
+  </view>
+
+  <view class="card" wx:if="{{state === 'succeeded' && images.length}}">
+    <view class="section-title">生成结果（{{images.length}} 张）</view>
+    <view class="image-grid {{images.length === 1 ? 'grid-single' : (images.length >= 3 ? 'grid-multi' : '')}}">
+      <view wx:for="{{images}}" wx:key="*this" class="image-cell">
+        <image class="image-preview" src="{{item}}" mode="aspectFit" data-index="{{index}}" bindtap="previewImage" />
+        <button class="image-save" loading="{{savingImage}}" disabled="{{savingImage}}" data-index="{{index}}" catchtap="saveImage">{{savingImage ? '正在保存…' : '保存'}}</button>
+      </view>
+    </view>
+    <button class="secondary-button gallery-button" bindtap="goGallery">去资产库查看全部</button>
+  </view>
+
+  <button class="secondary-button retry-button" wx:if="{{state === 'failed'}}" bindtap="createAnother">调整后重新生成</button>
+</view>

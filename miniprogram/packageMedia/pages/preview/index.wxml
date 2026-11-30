@@ -1,0 +1,18 @@
+<view class="vp">
+  <video
+    class="vp-video"
+    src="{{src}}"
+    autoplay="{{true}}"
+    loop="{{true}}"
+    controls="{{true}}"
+    show-center-play-btn="{{true}}"
+    object-fit="contain"
+    binderror="onVideoError"
+  ></video>
+
+  <view class="vp-back" style="top: {{statusBarHeight + 8}}px;" bindtap="goBack">‹</view>
+
+  <view class="vp-bottom">
+    <button class="vp-use" bindtap="useTemplate">用这个模板创作</button>
+  </view>
+</view>

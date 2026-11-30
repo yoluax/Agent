@@ -1,0 +1,20 @@
+[Unit]
+Description=AIGCagent short-video backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/aigcagent/backend
+# 生产环境放到 Nginx 后面，仅监听本机回环
+Environment=AGENT_HOST=127.0.0.1
+Environment=AGENT_PORT=8787
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/aigcagent/backend/server.py
+Restart=always
+RestartSec=3
+# 建议用非 root 账号运行（先创建：useradd -r -s /usr/sbin/nologin aigcagent，并让该用户拥有 /opt/aigcagent）
+User=aigcagent
+Group=aigcagent
+
+[Install]
+WantedBy=multi-user.target

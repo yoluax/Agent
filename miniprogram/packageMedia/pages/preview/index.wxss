@@ -1,0 +1,44 @@
+.vp {
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  background: #000;
+}
+
+.vp-video {
+  width: 100%;
+  flex: 1;
+}
+
+.vp-back {
+  position: fixed;
+  left: 24rpx;
+  z-index: 10;
+  display: flex;
+  width: 64rpx;
+  height: 64rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 44rpx;
+}
+
+.vp-bottom {
+  padding: 16rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: #000;
+}
+
+.vp-use {
+  display: flex;
+  height: 96rpx;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 48rpx;
+  background: #6a5cf0;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+}

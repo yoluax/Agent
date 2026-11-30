@@ -1,0 +1,66 @@
+<view class="home-wrap">
+  <view class="home-topbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="home-topbar-inner">
+      <view class="brand">
+        <view class="brand-logo">✦</view>
+        <text class="brand-name">灵感AI</text>
+      </view>
+      <view class="coin-pill"><text class="coin-dot">🪙</text><text class="coin-num">{{points}}</text></view>
+    </view>
+  </view>
+
+  <view class="home-body">
+    <view class="promo-card" bindtap="onBannerTap">
+      <view class="promo-copy">
+        <view class="promo-title">新用户专享</view>
+        <view class="promo-sub">注册即送双重好礼</view>
+        <view class="promo-tags"><text class="promo-tag">24小时创作体验</text><text class="promo-tag">+100 灵感值</text></view>
+        <view class="promo-btn">立即领取 ›</view>
+      </view>
+      <view class="promo-art"><view class="promo-glow"></view><view class="promo-emoji">🎁</view></view>
+    </view>
+
+    <view class="seg">
+      <view class="seg-item {{activeTab === 'template' ? 'active' : ''}}" data-tab="template" bindtap="switchTopTab">🔥 热门模板</view>
+      <view class="seg-item {{activeTab === 'apps' ? 'active' : ''}}" data-tab="apps" bindtap="switchTopTab">▦ 热门应用</view>
+    </view>
+
+    <block wx:if="{{activeTab === 'template'}}">
+      <view class="cat-row">
+        <scroll-view class="cat-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}" scroll-left="{{scrollLeft}}" scroll-with-animation>
+          <view wx:for="{{categories}}" wx:key="id" id="cat-{{index}}" class="cat-pill {{activeCategory === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectCategory">{{item.name}}</view>
+        </scroll-view>
+        <view class="cat-toggle" bindtap="catNext">»</view>
+      </view>
+
+      <view class="card-grid" wx:if="{{filteredTemplates.length}}">
+        <view wx:for="{{filteredTemplates}}" wx:key="id" class="tpl-card" data-id="{{item.id}}" bindtap="openTemplate">
+          <view class="tpl-media grad-{{item.grad}}">
+            <image wx:if="{{item.cover}}" class="tpl-cover" src="{{item.cover}}" mode="aspectFill" />
+            <view wx:else class="tpl-emoji">{{item.emoji}}</view>
+            <view class="tpl-scrim"></view>
+            <view class="tpl-badge">{{item.isVideo ? '▶' : '📷'}}</view>
+            <view class="tpl-overlay">
+              <view class="tpl-label">{{item.label}}</view>
+              <view class="tpl-btn"><text class="tpl-btn-icon">◇</text>做同款</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:elif="{{!loadingHome}}" class="empty-panel">模板暂时加载不出来，进入创作页仍可继续。</view>
+    </block>
+
+    <block wx:else>
+      <view class="card-grid">
+        <view wx:for="{{apps}}" wx:key="id" class="app-card grad-{{item.grad}}" data-action="{{item.action}}" data-template="{{item.template}}" bindtap="openApp">
+          <view class="app-emoji">{{item.emoji}}</view>
+          <view class="app-text">
+            <view class="app-title">{{item.name}}</view>
+            <view class="app-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+</view>

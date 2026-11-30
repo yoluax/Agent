@@ -1,0 +1,148 @@
+<view class="page create-page">
+  <view class="card progress-card">
+    <view class="step-track">
+      <view wx:for="{{stepNames}}" wx:key="*this" class="step-item">
+        <view class="step-node {{index < step ? 'done' : ''}} {{index + 1 === step ? 'current' : ''}}">{{index + 1}}</view>
+        <view class="step-label {{index + 1 === step ? 'current-label' : ''}}">{{item}}</view>
+      </view>
+      <view class="step-rail"><view class="step-rail-fill" style="width: {{progressPercent}}%;"></view></view>
+    </view>
+    <view class="progress-caption">创作进度 {{step}}/4 <text wx:if="{{step === 4}}">· 视频由 AI 自动生成</text></view>
+    <view class="progress-bar"><view class="progress-fill" style="width: {{progressPercent}}%;"></view></view>
+  </view>
+
+  <view class="card merchant-banner">
+    <view class="merchant-badge">{{flowLabel || '本次创作门店'}}</view>
+    <view class="merchant-title">{{merchant.name}}</view>
+    <view class="muted">{{merchant.category}}<text wx:if="{{merchant.location}}"> · {{merchant.location}}</text> · 竖屏15秒</view>
+  </view>
+
+  <block wx:if="{{step === 1}}">
+    <view class="card direction-card">
+      <view class="section-title">先定一个创作方向</view>
+      <scroll-view class="template-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+        <view class="template-row">
+          <view wx:for="{{contentTemplates}}" wx:key="id" class="direction-chip {{selectedContent === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectContent">
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="muted selected-description">{{selectedContentName}}：{{selectedContentDescription || 'AI会结合门店资料选择更有看点的表达。'}}</view>
+      <text class="field-label">这条内容想吸引谁 / 主推什么</text>
+      <input class="field-input" value="{{goal}}" bindinput="onGoalInput" maxlength="120" placeholder="例如：下班后的年轻人来试试双人套餐" />
+    </view>
+
+    <view class="script-actions">
+      <button class="secondary-button" bindtap="openHistory">◷ 从历史选择</button>
+      <button class="secondary-button" bindtap="generateCopy" loading="{{loadingScript}}" disabled="{{loadingScript || loadingTemplates || !selectedContent}}">{{loadingScript ? '正在生成' : (script ? '重新生成文案' : '生成文案')}}</button>
+    </view>
+
+    <view class="card script-card" wx:if="{{script}}">
+      <view class="script-card-top"><text class="field-label">封面标题</text><text class="script-state {{scriptReady ? 'ready' : 'needs-refresh'}}">{{scriptReady ? '✓ 已生成' : '待重新生成'}}</text></view>
+      <view class="script-title">{{script.title}}</view>
+      <view class="script-hook">{{script.hook}}</view>
+      <view class="divider"></view>
+      <view class="script-section-title">文案与分镜</view>
+      <view class="scene-line" wx:for="{{script.scenes}}" wx:key="index">
+        <text class="scene-time">{{item.time}}</text>
+        <view class="scene-content"><text class="scene-dialogue">{{item.line || item.action}}</text><text class="scene-action" wx:if="{{item.line && item.action}}">{{item.action}}</text></view>
+      </view>
+      <view class="script-payoff" wx:if="{{script.reasonToVisit}}">看完为什么想来：{{script.reasonToVisit}}</view>
+      <view class="caption-row" wx:if="{{script.caption}}"><text class="caption-label">发布配文</text><text class="caption-text">{{script.caption}}</text></view>
+      <button class="text-button" bindtap="copyScript">复制文案</button>
+    </view>
+    <view class="card script-loading" wx:elif="{{loadingScript}}">
+      <view class="loading-mark">✦</view>
+      <view class="script-title">正在根据门店资料构思文案</view>
+      <view class="muted">会先抓普通顾客愿意看的点，再把剧情自然落到到店理由。</view>
+    </view>
+    <view class="card script-error" wx:elif="{{!loadingScript}}">
+      <view class="script-title">{{selectedContent ? '文案还没生成' : '先选一个视频方向'}}</view>
+      <view class="muted">{{selectedContent ? '点“生成文案”后，AI才会根据门店资料开始创作。' : '你选好后，AI才会根据门店资料写文案。'}}</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{step === 2}}">
+    <view class="card">
+      <view class="section-title">选择出镜方式</view>
+      <view class="choice-list">
+        <view wx:for="{{castModes}}" wx:key="id" class="choice-card {{castMode === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectCast">
+          <view class="choice-check">{{castMode === item.id ? '✓' : ''}}</view>
+          <view class="choice-copy"><view class="choice-title">{{item.name}}</view><view class="muted">{{item.description}}</view></view>
+        </view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="section-title">画面风格</view>
+      <view class="style-grid">
+        <view wx:for="{{visualStyles}}" wx:key="id" class="style-card {{selectedVisual === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectVisual">
+          <view class="choice-check">{{selectedVisual === item.id ? '✓' : ''}}</view>
+          <view class="style-name">{{item.name}}</view>
+          <view class="muted">{{item.description}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="card image-card">
+      <view class="section-title">{{imageStyleMode ? '上传参考图剪同款' : '加入门店参考图'}} <text class="optional">{{imageStyleMode ? '建议上传' : '可选'}}</text></view>
+      <view class="muted">{{imageStyleMode ? '上传一张参考照片，AI 会参考它的画面与风格，生成同款视频。' : '图片会作为可灵的视频视觉参考，不会发送给文案模型。'}}</view>
+      <view class="image-preview" wx:if="{{referenceImage}}">
+        <image src="{{referenceImage}}" mode="aspectFill" />
+        <text class="remove-image" bindtap="removeImage">移除</text>
+      </view>
+      <view class="image-actions">
+        <button class="secondary-button upload-button" bindtap="chooseImage">＋ 选择照片</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{step === 3}}">
+    <view class="card voice-intro">
+      <view class="section-title">选择声音氛围</view>
+      <view class="muted">声音由可灵视频模型原生生成。这里选择台词语气，不是固定音色克隆。</view>
+    </view>
+    <view class="voice-list">
+      <view wx:for="{{voiceStyles}}" wx:key="id" class="voice-card card {{voiceStyle === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectVoice">
+        <view class="voice-icon">♫</view>
+        <view class="voice-copy"><view class="choice-title">{{item.name}}</view><view class="muted">{{item.description}}</view></view>
+        <view class="choice-check">{{voiceStyle === item.id ? '✓' : ''}}</view>
+      </view>
+    </view>
+    <view class="card voice-note"><view class="note-icon">i</view><view class="muted">对白内容会参考你确认的文案；视频模型生成的声音可能与台词文本略有差异。</view></view>
+  </block>
+
+  <block wx:elif="{{step === 4}}">
+    <view class="card review-card">
+      <view class="review-heading"><view class="review-icon">✓</view><view><view class="choice-title">创作方案已准备好</view><view class="muted">确认后 AI 会自动生成完整视频</view></view></view>
+      <view class="summary-row"><text class="summary-label">门店</text><text class="summary-value">{{merchant.name}}</text></view>
+      <view class="summary-row"><text class="summary-label">剧情方向</text><text class="summary-value">{{selectedContentName}}</text></view>
+      <view class="summary-row"><text class="summary-label">出镜方式</text><text class="summary-value">{{castModeName}}</text></view>
+      <view class="summary-row"><text class="summary-label">画面风格</text><text class="summary-value">{{selectedVisualName}}</text></view>
+      <view class="summary-row"><text class="summary-label">声音氛围</text><text class="summary-value">{{voiceStyleName}}</text></view>
+      <view class="summary-row"><text class="summary-label">成片规格</text><text class="summary-value">9:16 · 15秒</text></view>
+      <view class="divider"></view>
+      <view class="summary-script-title">{{script.title}}</view>
+      <view class="summary-script-hook">{{script.hook}}</view>
+      <view class="muted auto-edit-note">视频、镜头和声音由 AI 自动完成，不需要你手动剪辑。</view>
+    </view>
+  </block>
+
+  <view class="history-mask" wx:if="{{showHistory}}" bindtap="closeHistory">
+    <view class="history-sheet" catchtap="stopPropagation">
+      <view class="sheet-head"><view class="section-title">从历史选择文案</view><text class="close-sheet" bindtap="closeHistory">×</text></view>
+      <view class="muted local-history-note">文案历史保存在这台设备上</view>
+      <scroll-view class="history-list" scroll-y="true">
+        <view wx:for="{{scriptHistory}}" wx:key="id" class="history-item" data-index="{{index}}" bindtap="chooseHistory">
+          <view class="history-item-title">{{item.title}}</view>
+          <view class="muted">{{item.styleName}} · {{item.script.hook}}</view>
+        </view>
+      </scroll-view>
+      <button class="secondary-button" bindtap="closeHistory">取消</button>
+    </view>
+  </view>
+
+  <view class="step-actions">
+    <button class="back-button" bindtap="previousStep">{{step === 1 ? '返回' : '上一步'}}</button>
+    <button wx:if="{{step < 4}}" class="primary-button next-button" bindtap="nextStep" disabled="{{(step === 1 && (!scriptReady || loadingScript)) || submitting}}">{{step === 1 ? '下一步（出镜方式）' : (step === 2 ? '下一步（配音）' : '下一步（AI剪辑）')}}</button>
+    <button wx:else class="primary-button next-button" bindtap="onGenerate" loading="{{submitting}}" disabled="{{submitting}}">{{submitting ? '正在提交生成…' : 'AI开始剪辑生成'}}</button>
+  </view>
+</view>

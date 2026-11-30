@@ -1,0 +1,14 @@
+# 忽略环境变量与密钥文件，确保不会打进镜像
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# 忽略运行时数据与缓存
+backend/data/
+**/__pycache__/
+*.py[cod]
+.cache/
+.git/
+.tools/

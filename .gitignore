@@ -1,0 +1,23 @@
+# 环境变量与密钥（绝不提交）
+.env*
+**/.env*
+!.env.example
+!**/.env.example
+
+# 运行时数据与缓存
+backend/data/
+miniprogram/project.private.config.json
+__pycache__/
+*.py[cod]
+.cache/
+.tools/
+.cursor/
+
+# 部署临时文件
+_deploy_tmp/
+_deploy_tmp.zip
+*.zip
+
+# 系统文件
+.DS_Store
+Thumbs.db

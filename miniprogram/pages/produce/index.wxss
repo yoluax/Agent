@@ -1,0 +1,22 @@
+.status-card { text-align: center; padding: 42rpx 28rpx; }
+.status-orb { display: flex; align-items: center; justify-content: center; width: 100rpx; height: 100rpx; margin: 0 auto 20rpx; border-radius: 50%; background: linear-gradient(135deg, #6543ed, #3980fa); color: #fff; font-size: 42rpx; font-weight: 700; }
+.succeeded .status-orb { background: linear-gradient(135deg, #24b783, #40c69b); }
+.failed-orb { background: #f06464; }
+.status-title { margin-bottom: 10rpx; font-size: 32rpx; font-weight: 700; }
+.error-text { margin-top: 16rpx; color: #bd4141; font-size: 24rpx; }
+.plan-row { display: flex; margin-top: 18rpx; line-height: 1.55; }
+.plan-label { flex: none; width: 132rpx; color: #7f8494; font-size: 24rpx; }
+.plan-text { color: #323649; font-size: 25rpx; }
+.video-card { padding: 18rpx; }
+.video-player { width: 100%; height: 760rpx; border-radius: 16rpx; background: #111; }
+.save-button { margin: 18rpx 10rpx 6rpx; }
+.save-actions { display: flex; gap: 12rpx; margin: 12rpx 10rpx 0; }
+.save-ghost { flex: 1; min-height: 76rpx; padding: 0 8rpx; font-size: 24rpx; }
+.save-tip { margin: 14rpx 10rpx 4rpx; text-align: center; font-size: 22rpx; }
+.caption-head { display: flex; align-items: center; justify-content: space-between; }
+.caption-head .section-title { margin: 0; }
+.copy-action { color: #6448e8; font-size: 24rpx; }
+.caption-text { margin-top: 18rpx; color: #565b6e; line-height: 1.65; }
+.feedback-actions { display: flex; gap: 12rpx; }
+.feedback-actions button { flex: 1; min-height: 72rpx; padding: 0 8rpx; font-size: 23rpx; }
+.retry-button { margin-top: 16rpx; }

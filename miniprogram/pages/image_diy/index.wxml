@@ -1,0 +1,124 @@
+<view class="diy-page">
+  <!-- 生图模式 -->
+  <view class="card">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">生图模式</text></view>
+      <view class="record">生成记录</view>
+    </view>
+    <view class="seg">
+      <view class="seg-item {{mode==='text'?'active':''}}" data-mode="text" bindtap="switchMode">✦ 文生图</view>
+      <view class="seg-item {{mode==='reference'?'active':''}}" data-mode="reference" bindtap="switchMode">🖼 参考生图</view>
+    </view>
+    <view class="hint">{{mode==='text' ? '通过文字描述生成商品图，支持 1~2000 字提示词' : '上传参考图，AI 参考它的风格生成新图'}}</view>
+  </view>
+
+  <!-- 参考图（参考生图模式） -->
+  <view id="reference-card" class="card {{highlight==='reference-card'?'needs-attention':''}}" wx:if="{{mode==='reference'}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">参考图</text></view>
+      <text class="tag">最多 16 张</text>
+    </view>
+    <view class="ref-grid">
+      <view class="ref-add" bindtap="chooseReference">
+        <text class="ref-plus">＋</text>
+      </view>
+      <view wx:if="{{referenceImage}}" class="ref-item" bindtap="previewReference">
+        <image class="ref-img" src="{{referenceImage}}" mode="aspectFill" />
+        <text class="ref-remove" catchtap="removeReference">×</text>
+      </view>
+    </view>
+    <view class="hint">建议上传清晰的商品或场景图，AI 会参考它的画面与风格</view>
+  </view>
+
+  <!-- 图片提示词 -->
+  <view id="prompt-card" class="card {{highlight==='prompt-card'?'needs-attention':''}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">图片提示词</text></view>
+      <text class="req">必填</text>
+    </view>
+    <textarea class="prompt-input" placeholder="如：大面积留白，橙白渐变背景，几个柿子剪影局部特写，极简风格，梦幻光影，适合电商展示" maxlength="2000" value="{{prompt}}" bindinput="onPromptInput" focus="{{focusPrompt}}" />
+    <view class="prompt-foot">
+      <text class="hint-inline">至少输入 5 个字符</text>
+      <text class="counter">{{promptLen}} / 2000</text>
+    </view>
+  </view>
+
+  <!-- 生图模型 -->
+  <view class="card">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">生图模型</text></view>
+    </view>
+    <view class="model-row">
+      <view class="model-badge">
+        <image class="model-logo" src="/assets/models/openai.svg" mode="aspectFit" />
+      </view>
+      <view class="model-info">
+        <text class="model-name">{{modelName}}</text>
+        <text class="model-tag">{{modelTag}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图片比例 -->
+  <view id="ratio-card" class="card {{highlight==='ratio-card'?'needs-attention':''}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">图片比例</text></view>
+    </view>
+    <view class="ratio-grid">
+      <view wx:for="{{ratios}}" wx:key="key" class="ratio-item {{ratio===item.key?'active':''}}" data-key="{{item.key}}" bindtap="selectRatio">
+        <view class="ratio-frame">
+          <view class="ratio-preview" style="width:{{item.pw}}rpx;height:{{item.ph}}rpx;"></view>
+        </view>
+        <text class="ratio-label">{{item.key}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 清晰度 -->
+  <view id="resolution-card" class="card {{highlight==='resolution-card'?'needs-attention':''}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">清晰度</text></view>
+    </view>
+    <view class="opt-grid cols-3">
+      <view wx:for="{{resolutions}}" wx:key="id" class="pick {{resolution===item.id?'active':''}}" data-id="{{item.id}}" bindtap="selectResolution">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 画质 -->
+  <view id="quality-card" class="card {{highlight==='quality-card'?'needs-attention':''}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">画质</text></view>
+    </view>
+    <view class="opt-grid cols-3">
+      <view wx:for="{{qualities}}" wx:key="id" class="pick {{quality===item.id?'active':''}}" data-id="{{item.id}}" bindtap="selectQuality">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 数量 -->
+  <view id="count-card" class="card {{highlight==='count-card'?'needs-attention':''}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">数量</text></view>
+      <text class="tag">单次 1~4 张</text>
+    </view>
+    <view class="opt-grid cols-4">
+      <view wx:for="{{counts}}" wx:key="*this" class="pick {{count===item?'active':''}}" data-count="{{item}}" bindtap="selectCount">{{item}} 张</view>
+    </view>
+  </view>
+
+  <!-- 生成结果 -->
+  <view class="card" wx:if="{{resultImages.length}}">
+    <view class="card-head">
+      <view class="head-left"><view class="accent"></view><text class="card-title">生成结果</text></view>
+    </view>
+    <view class="result-grid">
+      <view wx:for="{{resultImages}}" wx:key="*this" class="result-item" data-index="{{index}}" bindtap="previewResult">
+        <image class="result-img" src="{{item}}" mode="aspectFill" />
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+  <view class="footer-bar">
+    <button class="start-btn {{generating ? 'loading' : (canGenerate ? 'ready' : 'idle')}}" bindtap="startCreate" disabled="{{generating}}"><text class="start-txt">{{generating ? '生成中…' : '开始创作 · 🪙 ' + cost}}</text></button>
+  </view>
+</view>

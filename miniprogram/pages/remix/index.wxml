@@ -1,0 +1,34 @@
+<view class="page remix-page">
+  <view class="card remix-intro">
+    <view class="eyebrow">一键生同款</view>
+    <view class="page-title">刷到喜欢的视频，做成门店版</view>
+    <view class="muted">{{merchant.name}} · 粘贴抖音分享文案，AI参考镜头节奏和画面风格，重新创作门店剧情。</view>
+  </view>
+
+  <view class="card link-card">
+    <view class="section-title">抖音视频链接</view>
+    <textarea class="share-input" value="{{shareText}}" bindinput="onShareInput" maxlength="2000" auto-height="true" placeholder="粘贴抖音分享文案或 v.douyin.com 链接" />
+    <view class="link-actions">
+      <button class="secondary-button" bindtap="pasteClipboard">读取剪贴板</button>
+      <button class="primary-button parse-button" loading="{{resolving}}" disabled="{{resolving}}" bindtap="resolveLink">{{resolving ? '解析中' : '解析视频'}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{source}}" class="card source-card">
+    <image wx:if="{{source.cover}}" class="source-cover" src="{{source.cover}}" mode="aspectFill" />
+    <view class="source-title">{{source.title}}</view>
+    <view class="muted">{{source.author ? '作者：' + source.author : '抖音视频已解析'}}</view>
+  </view>
+
+  <view class="card remix-goal-card">
+    <view class="field-label">这条同款视频想吸引顾客做什么</view>
+    <textarea class="goal-input" value="{{goal}}" bindinput="onGoalInput" maxlength="300" auto-height="true" />
+  </view>
+
+  <view class="card reference-note">
+    <view class="section-title">AI会参考什么</view>
+    <view class="muted">借鉴节奏、运镜和视觉风格；结合门店资料重新写剧情，不复制原视频的人物、台词、音乐、商标或水印。来源视频需要可公开访问。</view>
+  </view>
+
+  <button class="primary-button generate-button" loading="{{submitting}}" disabled="{{submitting || !source}}" bindtap="generateRemix">{{submitting ? '正在提交生成' : '一键生成门店同款'}}</button>
+</view>

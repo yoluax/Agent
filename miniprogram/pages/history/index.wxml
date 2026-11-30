@@ -1,0 +1,18 @@
+<view class="page history-page">
+  <view class="section-title">本店创作记录</view>
+  <view class="muted history-intro">查看生成状态、打开成片，或回顾之前的创意。</view>
+
+  <view class="empty card" wx:if="{{!loading && !jobs.length}}">
+    <view class="empty-title">{{error ? '暂时无法显示记录' : '还没有创作记录'}}</view>
+    <view class="muted">{{error || '生成第一条视频后，记录会显示在这里。'}}</view>
+    <button class="primary-button empty-button" bindtap="emptyAction">{{error ? '重新加载' : '开始创作'}}</button>
+  </view>
+
+  <view class="job-card card" wx:for="{{jobs}}" wx:key="id" data-id="{{item.id}}" bindtap="openJob">
+    <view class="job-top"><view class="job-title">{{item.title}}</view><view class="job-status {{item.state}}">{{item.statusLabel}}</view></view>
+    <view class="job-reason">{{item.plan.reasonToVisit || item.error || 'AI正在生成内容方案'}}</view>
+    <view class="job-foot"><text>{{item.dateLabel}}</text><text>查看详情 ›</text></view>
+  </view>
+
+  <view class="loading muted" wx:if="{{loading}}">正在加载创作记录…</view>
+</view>

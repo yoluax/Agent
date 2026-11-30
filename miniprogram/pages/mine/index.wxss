@@ -1,0 +1,51 @@
+.mp {
+  min-height: 100vh;
+  padding: 0 24rpx 40rpx;
+  background: linear-gradient(180deg, #eee9ff 0%, #f6f5fc 26%, #f6f5fc 100%);
+}
+
+/* 顶部品牌栏 */
+.mp-top { display: flex; align-items: center; justify-content: space-between; height: 96rpx; padding-bottom: 8rpx; }
+.mp-brand { display: flex; align-items: center; gap: 12rpx; }
+.mp-logo { position: relative; display: flex; width: 48rpx; height: 48rpx; align-items: center; justify-content: center; border-radius: 13rpx; background: linear-gradient(155deg, #ff9f2e 0%, #ff4f5e 40%, #e22bb8 72%, #a92bff 100%); }
+.mp-logo-mark { width: 20rpx; height: 20rpx; border-radius: 3rpx; background: #fff; transform: rotate(45deg); }
+.mp-brand-name { color: #22243a; font-size: 36rpx; font-weight: 800; letter-spacing: 1rpx; }
+.mp-top-right { display: flex; align-items: center; gap: 14rpx; }
+.mp-coin { display: flex; align-items: center; gap: 6rpx; height: 56rpx; padding: 0 22rpx; border-radius: 28rpx; background: #fff; box-shadow: 0 6rpx 18rpx rgba(60, 40, 120, 0.08); }
+.mp-coin-ico { font-size: 26rpx; }
+.mp-coin-num { color: #22243a; font-size: 26rpx; font-weight: 700; }
+.mp-dot { display: flex; width: 56rpx; height: 56rpx; align-items: center; justify-content: center; border-radius: 28rpx; background: #fff; color: #6d7080; font-size: 24rpx; letter-spacing: 2rpx; box-shadow: 0 6rpx 18rpx rgba(60, 40, 120, 0.08); }
+.mp-ring { width: 56rpx; height: 56rpx; border-radius: 50%; background: #fff; box-shadow: 0 6rpx 18rpx rgba(60, 40, 120, 0.08); position: relative; }
+.mp-ring::after { content: ''; position: absolute; inset: 14rpx; border: 6rpx solid #2a2c3a; border-radius: 50%; }
+
+/* 用户区 */
+.mp-user { display: flex; align-items: center; gap: 20rpx; padding: 26rpx 6rpx 24rpx; }
+.mp-avatar { position: relative; width: 112rpx; height: 112rpx; flex: none; border-radius: 50%; background: linear-gradient(150deg, #c9d8ff, #ffd6e6); display: flex; align-items: center; justify-content: center; }
+.mp-avatar-face { font-size: 56rpx; }
+.mp-avatar-badge { position: absolute; right: -2rpx; bottom: 4rpx; display: flex; width: 36rpx; height: 36rpx; align-items: center; justify-content: center; border-radius: 50%; background: #6a5bff; color: #fff; font-size: 22rpx; border: 4rpx solid #f3f0fd; }
+.mp-user-main { flex: 1; min-width: 0; }
+.mp-user-line { display: flex; align-items: center; gap: 12rpx; }
+.mp-user-phone { color: #22243a; font-size: 32rpx; font-weight: 800; }
+.mp-vip-tag { padding: 4rpx 12rpx; border-radius: 8rpx; background: #efeaff; color: #7a5bf0; font-size: 20rpx; font-weight: 700; }
+.mp-user-id { display: block; margin-top: 8rpx; color: #9a9db0; font-size: 23rpx; }
+.mp-account { flex: none; padding: 12rpx 22rpx; border: 2rpx solid #e6e2fb; border-radius: 28rpx; background: #fff; color: #6a5bff; font-size: 24rpx; }
+.mp-login-btn { flex: none; padding: 12rpx 24rpx; border-radius: 28rpx; background: #07c160; color: #fff; font-size: 24rpx; font-weight: 700; }
+
+/* VIP 卡 */
+.mp-vipcard { display: flex; align-items: center; justify-content: space-between; margin-top: 6rpx; padding: 28rpx 26rpx; border-radius: 26rpx; background: linear-gradient(110deg, #241a5e 0%, #3a2580 45%, #7a2f9e 100%); box-shadow: 0 16rpx 36rpx rgba(58, 37, 128, 0.28); }
+.mp-vipcard-title { color: #fff; font-size: 30rpx; font-weight: 800; }
+.mp-vipcard-sub { margin-top: 10rpx; color: rgba(255, 255, 255, 0.72); font-size: 23rpx; }
+.mp-vipcard-btn { flex: none; padding: 14rpx 30rpx; border-radius: 26rpx; background: #efe6ff; color: #6a3ff0; font-size: 25rpx; font-weight: 700; }
+
+/* 列表 */
+.mp-list { margin-top: 22rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 24rpx rgba(60, 40, 120, 0.05); overflow: hidden; }
+.mp-row { display: flex; min-height: 104rpx; align-items: center; justify-content: space-between; padding: 0 26rpx; border-bottom: 1rpx solid #f2f1f8; }
+.mp-row.last { border-bottom: 0; }
+.mp-row-left { display: flex; align-items: center; gap: 18rpx; }
+.mp-row-ico { width: 40rpx; color: #43465a; font-size: 30rpx; text-align: center; }
+.mp-row-label { color: #2b2e40; font-size: 28rpx; font-weight: 600; }
+.mp-row-right { display: flex; align-items: center; gap: 12rpx; }
+.mp-orange { color: #f08a2a; font-size: 26rpx; font-weight: 700; }
+.mp-recharge { color: #6a5bff; font-size: 24rpx; }
+.mp-arrow { color: #c2c4d2; font-size: 36rpx; }
+.mp-logout { margin: 34rpx auto 10rpx; color: #a4a6b8; font-size: 26rpx; text-align: center; }

@@ -1,0 +1,123 @@
+page {
+  min-height: 100%;
+  background: #f6f7fb;
+  color: #171a25;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 28rpx;
+}
+
+.page {
+  box-sizing: border-box;
+  padding: 28rpx 28rpx 48rpx;
+}
+
+.card {
+  box-sizing: border-box;
+  margin-bottom: 22rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 30rpx rgba(33, 39, 70, 0.045);
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  color: #20243a;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.muted {
+  color: #85899a;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.field-label {
+  display: block;
+  margin: 22rpx 0 10rpx;
+  color: #45495b;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.field-input,
+.field-textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 2rpx solid #eceef5;
+  border-radius: 16rpx;
+  background: #fbfcff;
+  color: #1c2030;
+  font-size: 27rpx;
+}
+
+.field-input {
+  height: 84rpx;
+  min-height: 84rpx;
+  padding: 0 22rpx;
+  line-height: 84rpx;
+}
+
+.field-textarea {
+  min-height: 150rpx;
+  padding: 20rpx 22rpx;
+  line-height: 1.6;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92rpx;
+  border: 0;
+  border-radius: 48rpx;
+  background: linear-gradient(110deg, #6036f2, #3475f7);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 12rpx 28rpx rgba(81, 83, 240, 0.22);
+}
+
+.primary-button[disabled] {
+  opacity: 0.55;
+}
+
+.secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82rpx;
+  border: 2rpx solid #e5e7f0;
+  border-radius: 42rpx;
+  background: #fff;
+  color: #44495d;
+  font-size: 27rpx;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.pill {
+  padding: 14rpx 22rpx;
+  border: 2rpx solid #eceef5;
+  border-radius: 40rpx;
+  background: #fff;
+  color: #666b7d;
+  font-size: 24rpx;
+}
+
+.pill.active {
+  border-color: #7355f5;
+  background: #f1edff;
+  color: #5d3fe4;
+  font-weight: 600;
+}
+
+.top-spacer {
+  height: 10rpx;
+}

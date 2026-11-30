@@ -1,0 +1,84 @@
+<view class="mp">
+  <view class="mp-top" style="padding-top: {{statusBarHeight}}px;">
+    <view class="mp-brand">
+      <view class="mp-logo"><view class="mp-logo-mark"></view></view>
+      <text class="mp-brand-name">灵感AI</text>
+    </view>
+    <view class="mp-top-right">
+      <view class="mp-coin"><text class="mp-coin-ico">🍊</text><text class="mp-coin-num">{{points}}</text></view>
+      <view class="mp-dot">•••</view>
+      <view class="mp-ring"></view>
+    </view>
+  </view>
+
+  <view class="mp-user">
+    <view class="mp-avatar" bindtap="onLogin">
+      <view class="mp-avatar-face">{{loggedIn ? '🤖' : '＋'}}</view>
+      <view wx:if="{{loggedIn}}" class="mp-avatar-badge">✓</view>
+    </view>
+    <view class="mp-user-main" bindtap="onLogin">
+      <view class="mp-user-line">
+        <text class="mp-user-phone">{{loggedIn ? phoneMasked : '点击登录'}}</text>
+        <text wx:if="{{loggedIn}}" class="mp-vip-tag">灵感VIP</text>
+      </view>
+      <text class="mp-user-id">{{loggedIn ? '用户ID ' + uid : '登录后体验更多功能'}}</text>
+    </view>
+    <view wx:if="{{loggedIn}}" class="mp-account" bindtap="onAccount">账户管理</view>
+  </view>
+
+  <view class="mp-vipcard">
+    <view class="mp-vipcard-inner">
+      <view class="mp-vipcard-title">◆ 创客VIP</view>
+      <view class="mp-vipcard-sub">{{loggedIn ? '会员有效期至 ' + vipExpire : '开通会员享创作权益'}}</view>
+    </view>
+    <view class="mp-vipcard-btn" bindtap="onRenew">{{loggedIn ? '立即续费' : '立即开通'}}</view>
+  </view>
+
+  <view class="mp-list">
+    <view class="mp-row" bindtap="onDream">
+      <view class="mp-row-left"><text class="mp-row-ico">◇</text><text class="mp-row-label">我的梦想值</text></view>
+      <view class="mp-row-right"><text class="mp-orange">🍊 {{points}}</text><text class="mp-recharge">充值</text><text class="mp-arrow">›</text></view>
+    </view>
+  </view>
+
+  <view class="mp-list">
+    <view class="mp-row" bindtap="onPurchase">
+      <view class="mp-row-left"><text class="mp-row-ico">▣</text><text class="mp-row-label">购买记录</text></view>
+      <text class="mp-arrow">›</text>
+    </view>
+    <view class="mp-row last" bindtap="onConsume">
+      <view class="mp-row-left"><text class="mp-row-ico">▤</text><text class="mp-row-label">消费记录</text></view>
+      <text class="mp-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="mp-list">
+    <view class="mp-row" bindtap="onService">
+      <view class="mp-row-left"><text class="mp-row-ico">🎧</text><text class="mp-row-label">联系客服</text></view>
+      <text class="mp-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="mp-list">
+    <view class="mp-row" bindtap="onFeedback">
+      <view class="mp-row-left"><text class="mp-row-ico">💬</text><text class="mp-row-label">问题反馈</text></view>
+      <text class="mp-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="mp-list">
+    <view class="mp-row" bindtap="onGroup">
+      <view class="mp-row-left"><text class="mp-row-ico">👥</text><text class="mp-row-label">加入用户交流群</text></view>
+      <text class="mp-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="mp-list">
+    <view class="mp-row" bindtap="onShare">
+      <view class="mp-row-left"><text class="mp-row-ico">➤</text><text class="mp-row-label">分享灵感AI</text></view>
+      <text class="mp-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loggedIn}}" class="mp-logout" bindtap="onLogout">退出登录</view>
+</view>

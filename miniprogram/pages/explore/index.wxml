@@ -1,0 +1,120 @@
+<view class="ex">
+  <view class="ex-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="ex-back" bindtap="goBack">‹</view>
+    <text class="ex-title">探店视频</text>
+    <view class="ex-nav-right">
+      <view class="ex-coin"><text class="ex-coin-ico">🍊</text><text class="ex-coin-num">{{points}}</text></view>
+      <view class="ex-dot">•••</view>
+      <view class="ex-ring"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{openSelect}}" class="ex-dd-mask" bindtap="closeSelect"></view>
+
+  <view class="ex-scroll">
+    <!-- 门店/产品素材 -->
+    <view class="ex-card">
+      <view class="ex-card-head"><text class="ex-card-title">门店/产品素材</text><text class="ex-req">{{images.length}}/7</text></view>
+      <view class="ex-uploads">
+        <view wx:for="{{images}}" wx:key="index" class="ex-thumb">
+          <image class="ex-thumb-img" src="{{item}}" mode="aspectFill" />
+          <view class="ex-thumb-x" data-index="{{index}}" catchtap="removeImage">×</view>
+        </view>
+        <view wx:if="{{images.length < 7}}" class="ex-add" bindtap="chooseImages">＋</view>
+      </view>
+      <view class="ex-hint">建议上传至少三张图，包括门头、环境、菜品/产品、菜单/活动图等</view>
+    </view>
+
+    <!-- 门店名称 -->
+    <view class="ex-card">
+      <view class="ex-card-head"><text class="ex-card-title">门店名称</text><text class="ex-req">必填</text></view>
+      <input class="ex-input" value="{{storeName}}" bindinput="onStoreName" placeholder="如：橙子夏日甜品店" />
+    </view>
+
+    <!-- 主推卖点 -->
+    <view class="ex-card">
+      <view class="ex-card-head"><text class="ex-card-title">主推卖点</text><text class="ex-count">{{sellText.length}}/200</text></view>
+      <view class="ex-ai" catchtap="aiWrite">✦ AI帮写</view>
+      <textarea class="ex-textarea" value="{{sellText}}" bindinput="onSellInput" maxlength="200" placeholder="如：人均不高、招牌饮品好喝、适合拍照打卡、地址在广场路、团购下单优惠" />
+    </view>
+
+    <!-- 探店达人 -->
+    <view class="ex-card">
+      <view class="ex-card-head"><text class="ex-card-title">探店达人</text><text class="ex-opt">{{talentSelected ? 1 : 0}}/1</text></view>
+      <view class="ex-tabs">
+        <view class="ex-tab {{talentTab === 'assets' ? 'on' : ''}}" data-tab="assets" bindtap="selectTalentTab">资产库</view>
+        <view class="ex-tab {{talentTab === 'local' ? 'on' : ''}}" data-tab="local" bindtap="selectTalentTab">本地上传</view>
+      </view>
+      <view class="ex-search"><text class="ex-search-ico">🔍</text><input class="ex-search-input" placeholder="搜索达人名称" value="{{talentKeyword}}" bindinput="onTalentSearch" /></view>
+      <view class="ex-filters">
+        <view class="ex-filter" bindtap="pickGender">{{genderLabel}}<text class="ex-caret">▾</text></view>
+        <view class="ex-filter" bindtap="pickAge">{{ageLabel}}<text class="ex-caret">▾</text></view>
+        <view class="ex-filter" bindtap="pickRegion">{{regionLabel}}<text class="ex-caret">▾</text></view>
+      </view>
+      <view class="ex-talent-grid">
+        <view wx:for="{{talents}}" wx:key="id" class="ex-talent {{talentSelected === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="selectTalent">
+          <view class="ex-talent-face grad-{{item.grad}}">{{item.emoji}}</view>
+          <text class="ex-talent-name">{{item.name}}</text>
+          <view wx:if="{{talentSelected === item.id}}" class="ex-talent-check">✓</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 视频比例 -->
+    <view class="ex-card">
+      <text class="ex-card-title">视频比例</text>
+      <view class="ex-pills ratio">
+        <view wx:for="{{ratios}}" wx:key="id" class="ex-pill {{ratio === item.id ? 'on' : ''}}" data-id="{{item.id}}" bindtap="selectRatio">{{item.name}}</view>
+      </view>
+    </view>
+
+    <!-- 生视频模型：模型行 + 时长/清晰度下拉 -->
+    <view class="{{openSelect ? 'ex-card raised' : 'ex-card'}}">
+      <view class="ex-card-head">
+        <text class="ex-card-title">生视频模型</text>
+        <view class="ex-cost-wrap"><text class="ex-cost-text">{{duration}}秒大约消耗</text><text class="ex-cost-num">🍊 {{cost}}</text></view>
+      </view>
+
+      <view class="ex-model-row">
+        <view class="ex-model-logo">🎬</view>
+        <view class="ex-model-info">
+          <view class="ex-model-name">Seedance</view>
+          <view class="ex-model-desc">视频生成模型，稳定出片</view>
+        </view>
+      </view>
+
+      <view class="ex-cost-note"><text class="ex-dot-ico">•</text>实际梦想值消耗与调用模型和输入结果相关</view>
+
+      <view class="ex-param-grid">
+        <view class="ex-param-col">
+          <text class="ex-param-cap">视频时长</text>
+          <view class="ex-param-boxwrap">
+            <view class="ex-param-box {{openSelect === 'duration' ? 'open' : ''}}" bindtap="toggleSelect" data-key="duration">{{duration}} 秒<text class="ex-caret">{{openSelect === 'duration' ? '▲' : '▼'}}</text></view>
+            <view wx:if="{{openSelect === 'duration'}}" class="ex-dropdown">
+              <view wx:for="{{durations}}" wx:key="value" class="ex-dd-item {{duration === item.value ? 'on' : ''}}" data-value="{{item.value}}" catchtap="selectDurationOption">
+                <text class="ex-dd-label">{{item.label}}</text>
+                <view wx:if="{{duration === item.value}}" class="ex-dd-check">✓</view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="ex-param-col">
+          <text class="ex-param-cap">清晰度</text>
+          <view class="ex-param-boxwrap">
+            <view class="ex-param-box {{openSelect === 'clarity' ? 'open' : ''}}" bindtap="toggleSelect" data-key="clarity">{{clarity}}<text class="ex-caret">{{openSelect === 'clarity' ? '▲' : '▼'}}</text></view>
+            <view wx:if="{{openSelect === 'clarity'}}" class="ex-dropdown">
+              <view wx:for="{{clarities}}" wx:key="value" class="ex-dd-item {{clarity === item.value ? 'on' : ''}}" data-value="{{item.value}}" catchtap="selectClarityOption">
+                <text class="ex-dd-label">{{item.label}}</text>
+                <view wx:if="{{clarity === item.value}}" class="ex-dd-check">✓</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ex-bottom-wrap">
+    <button class="ex-generate" bindtap="onGenerate" loading="{{submitting}}" disabled="{{submitting}}">立即生成</button>
+  </view>
+</view>

@@ -1,0 +1,24 @@
+<view class="stats-page">
+  <view class="stat-grid">
+    <view class="stat-card">
+      <view class="stat-num">{{jobCount}}</view>
+      <view class="stat-label">创作项目</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{doneCount}}</view>
+      <view class="stat-label">已完成视频</view>
+    </view>
+    <view class="stat-card" bindtap="openHistory">
+      <view class="stat-num">{{doneRate}}<text class="stat-unit">%</text></view>
+      <view class="stat-label">完成率</view>
+    </view>
+  </view>
+
+  <view class="stat-tip card" bindtap="openHistory">
+    <view class="stat-tip-main">
+      <view class="stat-tip-title">去「项目」查看全部作品</view>
+      <view class="stat-tip-sub">生成进度和成片都在那里</view>
+    </view>
+    <view class="stat-tip-arrow">›</view>
+  </view>
+</view>

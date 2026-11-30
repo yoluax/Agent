@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/explore/index",
+    "pages/login/index",
+    "pages/history/index",
+    "pages/gallery/index",
+    "pages/stats/index",
+    "pages/mine/index",
+    "pages/learn/index",
+    "pages/create/index",
+    "pages/image_diy/index",
+    "pages/image_produce/index",
+    "pages/remix/index",
+    "pages/produce/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packageMedia",
+      "name": "media",
+      "pages": ["pages/preview/index"]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "灵感开拍",
+    "navigationBarBackgroundColor": "#f7f8fc",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8fc",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8d91a2",
+    "selectedColor": "#5c43dc",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "创作" },
+      { "pagePath": "pages/history/index", "text": "项目" },
+      { "pagePath": "pages/gallery/index", "text": "资产" },
+      { "pagePath": "pages/stats/index", "text": "数据" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "permission": {
+    "scope.writePhotosAlbum": {
+      "desc": "保存你生成的图片和视频到手机相册"
+    }
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,23 @@
+.learn-page { padding-top: 20rpx; padding-bottom: 32rpx; }
+.learn-hero { padding: 27rpx; background: linear-gradient(135deg,#f1edff,#e9f1ff); }
+.learn-kicker { color: #6b53d5; font-size: 21rpx; font-weight: 700; }
+.learn-title { margin: 9rpx 0; color: #272b3d; font-size: 31rpx; font-weight: 800; }
+.category-scroll { width: 100%; margin: 3rpx 0 20rpx; white-space: nowrap; }
+.category-row { display: inline-flex; gap: 12rpx; }
+.category-chip { padding: 13rpx 22rpx; border: 2rpx solid #e7e9f0; border-radius: 36rpx; background: #fff; color: #74798a; font-size: 23rpx; }
+.category-chip.active { border-color: #7252ed; background: #f1edff; color: #6042dc; font-weight: 700; }
+.template-card { padding: 25rpx; }
+.template-top { display: flex; align-items: center; gap: 15rpx; }
+.template-number { display: flex; width: 54rpx; height: 54rpx; align-items: center; justify-content: center; border-radius: 18rpx; background: #f0edff; color: #6548de; font-size: 21rpx; font-weight: 750; }
+.template-title { color: #292d3e; font-size: 28rpx; font-weight: 750; }
+.template-description { margin-top: 13rpx; color: #6f7485; font-size: 24rpx; line-height: 1.55; }
+.example-box { display: flex; flex-direction: column; margin-top: 17rpx; padding: 17rpx; border-radius: 16rpx; background: #f7f8fc; gap: 6rpx; }
+.example-label { color: #9196a5; font-size: 20rpx; }
+.example-text { color: #4d5263; font-size: 23rpx; line-height: 1.5; }
+.template-action { display: flex; align-items: center; justify-content: space-between; min-height: 72rpx; margin: 18rpx 0 0; padding: 0 20rpx; border: 0; border-radius: 38rpx; background: linear-gradient(105deg,#6847ed,#3b73f3); color: #fff; font-size: 24rpx; font-weight: 700; }
+.template-action text { font-size: 34rpx; font-weight: 400; }
+.loading { padding: 50rpx; text-align: center; }
+.empty { padding: 42rpx 25rpx; text-align: center; }
+.empty-title { margin-bottom: 10rpx; font-size: 28rpx; font-weight: 700; }
+.retry-button { margin-top: 22rpx; }
+.learn-foot { padding: 8rpx 12rpx 20rpx; text-align: center; font-size: 21rpx; }

@@ -1,0 +1,27 @@
+<view class="page learn-page">
+  <view class="learn-hero card">
+    <view class="learn-kicker">灵感库</view>
+    <view class="learn-title">先选一个好看的故事方向</view>
+    <view class="muted">模板提供创意结构，AI会结合门店资料重新写文案。</view>
+  </view>
+  <scroll-view class="category-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="category-row">
+      <view wx:for="{{categories}}" wx:key="*this" class="category-chip {{selectedCategory === item ? 'active' : ''}}" data-value="{{item}}" bindtap="chooseCategory">{{item}}</view>
+    </view>
+  </scroll-view>
+  <view wx:if="{{loading}}" class="loading muted">正在加载创作模板…</view>
+  <view wx:elif="{{error}}" class="empty card">
+    <view class="empty-title">模板暂时无法加载</view><view class="muted">{{error}}</view>
+    <button class="primary-button retry-button" bindtap="loadTemplates">重新加载</button>
+  </view>
+  <view wx:elif="{{!visibleTemplates.length}}" class="empty card"><view class="muted">这个分类暂时没有模板。</view></view>
+  <view wx:else>
+    <view wx:for="{{visibleTemplates}}" wx:key="id" class="template-card card">
+      <view class="template-top"><view class="template-number">0{{index + 1}}</view><view class="template-title">{{item.name}}</view></view>
+      <view class="template-description">{{item.description}}</view>
+      <view class="example-box"><text class="example-label">创意示例</text><text class="example-text">{{item.example}}</text></view>
+      <button class="template-action" data-id="{{item.id}}" bindtap="startWithTemplate">用这个方向创作 <text>›</text></button>
+    </view>
+  </view>
+  <view class="learn-foot muted">这是创作结构示例，不是现成视频素材。进入创作后可先审核文案，再选择画面和声音。</view>
+</view>

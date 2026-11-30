@@ -1,0 +1,35 @@
+<view class="lg">
+  <view class="lg-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="lg-back" bindtap="goBack">‹</view>
+    <view class="lg-nav-right">
+      <view class="lg-dot">•••</view>
+      <view class="lg-ring"></view>
+    </view>
+  </view>
+
+  <view class="lg-head">
+    <text class="lg-h1">欢迎使用灵感AI</text>
+    <text class="lg-h2">登录后体验更多 AI 创作功能</text>
+  </view>
+
+  <view class="lg-tab-title">验证码登录</view>
+
+  <view class="lg-form">
+    <view class="lg-input-box">
+      <input class="lg-input" type="number" maxlength="11" value="{{phone}}" bindinput="onPhoneInput" placeholder="请输入手机号" placeholder-class="lg-ph" />
+    </view>
+    <view class="lg-input-box">
+      <input class="lg-input" type="number" maxlength="6" value="{{smsCode}}" bindinput="onSmsCodeInput" placeholder="请输入验证码" placeholder-class="lg-ph" />
+      <view class="lg-code-btn {{countdown > 0 ? 'disabled' : ''}}" bindtap="sendCode">{{countdown > 0 ? countdown + 's' : '获取验证码'}}</view>
+    </view>
+
+    <button class="lg-login" bindtap="doLogin" loading="{{submitting}}">登录</button>
+
+    <view class="lg-agree">
+      <view class="lg-check {{agree ? 'on' : ''}}" bindtap="toggleAgree">{{agree ? '✓' : ''}}</view>
+      <text class="lg-agree-text" bindtap="toggleAgree">已阅读并同意</text>
+      <text class="lg-link" bindtap="openService">《用户协议》</text>
+      <text class="lg-link" bindtap="openPrivacy">《隐私协议》</text>
+    </view>
+  </view>
+</view>
